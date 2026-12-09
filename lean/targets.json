@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-121806-D9C2-LeiLiuMagnantShiOrdinaryTotalRainbowGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there an infinite family $\\mathcal D$ of finite simple strongly connected digraphs on which $\\overrightarrow{\\mathrm{trc}}(D)$ is unbounded and $\\max\\{\\overrightarrow{\\mathrm{rc}}(D),\\overrightarrow{\\mathrm{rvc}}(D)\\}$ is uniformly bounded?\n\nEquivalently, is there an integer $B\\ge 1$ such that for every integer $M\\ge 0$ there is such a digraph $D$ with $\\overrightarrow{\\mathrm{rc}}(D)\\le B$, $\\overrightarrow{\\mathrm{rvc}}(D)\\le B$ and $\\overrightarrow{\\mathrm{trc}}(D)>M$?",
+          "title": "Unbounded total rainbow connection with bounded arc and vertex parameters (Lei–Liu–Magnant–Shi, Problem 10, first question)",
+          "value": "The question asks whether separate uniform bounds on rainbow routing by arc colours and vertex colours control the number of colours needed for total rainbow routing."
+        },
+        "zh": {
+          "statement": "是否存在由有限简单强连通有向图组成的无限族 $\\mathcal D$，使 $\\overrightarrow{\\mathrm{trc}}(D)$ 在 $\\mathcal D$ 上无界，而 $\\max\\{\\overrightarrow{\\mathrm{rc}}(D),\\overrightarrow{\\mathrm{rvc}}(D)\\}$ 在同一族上一致有界？\n\n等价地，是否存在整数 $B\\ge 1$，使得对每个整数 $M\\ge 0$，都有这样的有向图 $D$ 满足 $\\overrightarrow{\\mathrm{rc}}(D)\\le B$、$\\overrightarrow{\\mathrm{rvc}}(D)\\le B$ 和 $\\overrightarrow{\\mathrm{trc}}(D)>M$？",
+          "title": "弧与顶点彩虹连通数都有界时，总彩虹连通数能否无界（Lei–Liu–Magnant–Shi 问题 10 第一问）",
+          "value": "本题问分别约束弧彩虹连通和顶点彩虹连通所需的色数，是否也能约束总彩虹连通所需的色数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hui Lei",
+          "Henry Liu",
+          "Colton Magnant",
+          "Yongtang Shi"
+        ],
+        "locator": "arXiv:1701.04283v2, §2, Problem 10, first question, printed p. 11 (PDF p. 11). 第 2 节 Problem 10 第一问，印刷第 11 页（PDF 第 11 页）。",
+        "path": "README.md",
+        "prior_credit": "The authors’ Theorem 9(a) gives an unbounded total rainbow connection number with the arc parameter fixed at 3. Theorem 9(b) gives a separate family with the vertex parameter fixed at 3. The first question of Problem 10 asks for both bounds on one family.",
+        "revision": "b30d02d37ee58758e3daed7dfec5e0abf12e8ea9",
+        "sha256": "0066065363ac1406d89f01746e32ae2e8f5bd35bab1a8b5bc9e518dd5e74b163"
+      },
+      "state": "preparing",
+      "target_digest": "45d10ad1f1432cca1b1e13d790ae6b3a28aa24317f8b3a9382a3795011d4b2c2"
+    }
+  }
 }
