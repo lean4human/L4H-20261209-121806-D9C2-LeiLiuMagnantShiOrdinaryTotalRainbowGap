@@ -24,6 +24,30 @@
           "value": "本题问分别约束弧彩虹连通和顶点彩虹连通所需的色数，是否也能约束总彩虹连通所需的色数。"
         }
       },
+      "review": {
+        "boundary_cases": "A repeated endpoint has a length-zero path. A single arc has no internal vertex. A positive common bound includes the paper’s zero vertex-colour convention for bioriented complete graphs. A one-vertex graph has a total colouring with one colour and cannot affect unboundedness.",
+        "correspondence": {
+          "conclusion": "For every natural cutoff some graph satisfying both component bounds admits no ordinary total rainbow colouring into the cutoff palette. This encodes a total rainbow connection number strictly exceeding the cutoff.",
+          "correspondence": "Relabel each graph by a finite initial segment and use one palette of the chosen size for each component colouring. In a finite strongly connected graph a total rainbow colouring exists with distinct colours for all vertices and arcs. Witnesses above every cutoff must have infinitely many distinct total values taken collectively.",
+          "definitions": "The loopless relation represents a simple directed graph on a finite labelled vertex set. Directed paths list distinct vertices with consecutive forward arcs. The three colourability predicates use injectivity on arc positions, internal vertex positions, or their disjoint union respectively.",
+          "hypotheses": "The family consists of finite simple strongly connected digraphs. Arc rainbow colourability supplies a directed path for each ordered pair. Both component colourability predicates must hold in each graph with the same positive bound.",
+          "reviewer": "site-review-1bxN2Kmc6iJqeNPI-rAGV4gWaGqeqOxyFPq0YnjWmUU",
+          "scope": "The target is the first sentence of Problem Ten. Its paths are ordinary directed paths, so the separately posed second sentence about rainbow geodesics is outside this correspondence. Theorem Nine supplies context for the two separate component bounds.",
+          "source_statement": "The first sentence of Problem Ten on printed page eleven asks for an infinite family of digraphs with unbounded ordinary total rainbow connection number and a bounded maximum of the ordinary arc and vertex rainbow connection numbers."
+        },
+        "dependencies": "The mathematical correspondence uses the paper’s digraph and colouring conventions in the introduction and its finite palette bound in Proposition One. The frozen Lean statement imports Mathlib Data Fin Basic and defines its graph, path, and colouring predicates in the same file.",
+        "domains": "Positive finite graph orders, natural palette sizes, ordered pairs of finite vertices, arcs identified by ordered endpoints, and directed paths of natural length match the paper’s finite simple digraph setting.",
+        "evidence": {
+          "audit_sha256": "2e5b02ba74aac8c7c12cd308047a7d3ad580bac5f6a301c21e18168bd4dfb7b0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0434d1b0a77f58729f08647c8c01214c4a2c480dd881f3fe5a5dd25ea6aeb907"
+        },
+        "nonvacuity": "The positive order excludes the empty graph. Arc colourability provides strong connectivity. A finite collection of strongly connected finite digraphs has a finite maximum of its total rainbow connection numbers, so it cannot witness every cutoff.",
+        "preparer": "site-publication-b30d02d37ee58758e3daed7dfec5e0abf12e8ea9",
+        "reviewer": "site-review-1bxN2Kmc6iJqeNPI-rAGV4gWaGqeqOxyFPq0YnjWmUU",
+        "source_sha256": "0066065363ac1406d89f01746e32ae2e8f5bd35bab1a8b5bc9e518dd5e74b163",
+        "target_digest": "45d10ad1f1432cca1b1e13d790ae6b3a28aa24317f8b3a9382a3795011d4b2c2"
+      },
       "source": {
         "authors": [
           "Hui Lei",
@@ -37,7 +61,7 @@
         "revision": "b30d02d37ee58758e3daed7dfec5e0abf12e8ea9",
         "sha256": "0066065363ac1406d89f01746e32ae2e8f5bd35bab1a8b5bc9e518dd5e74b163"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "45d10ad1f1432cca1b1e13d790ae6b3a28aa24317f8b3a9382a3795011d4b2c2"
     }
   }
