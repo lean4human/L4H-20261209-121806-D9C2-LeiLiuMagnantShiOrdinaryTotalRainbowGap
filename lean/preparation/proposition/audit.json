@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Opposite ordered pairs are distinct and their arc predicates can both hold. For one vertex the loopless condition forbids its only possible arc.",
+      "clause": "finite-simple-digraph",
+      "conclusion": "Every finite nonempty simple digraph can be indexed by the finite initial segment of its order with arcs preserved by relabelling.",
+      "definitions": "The relation on the finite vertex set includes one possible arc for each ordered endpoint pair, so it cannot encode parallel arcs.",
+      "dependencies": "The arc subtype is the set of ordered endpoint pairs satisfying the relation, and arc colourings have precisely that domain.",
+      "hypotheses": "Looplessness is a field of every graph witness. The target gives the chosen order a separate strict positivity requirement.",
+      "nonvacuity": "The order is positive and arc colourability imposes actual paths between distinct vertices as well as the repeated endpoint case.",
+      "quantifiers": "The target chooses an order and a relation for each cutoff, and the loopless condition quantifies over every vertex.",
+      "scope_and_credit": "The finiteness and simplicity conventions are on page one of Lei, Liu, Magnant and Shi. The symmetric arc convention is on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a repeated endpoint the witness is the length-zero path. Its arc and internal vertex index types are empty.",
+      "clause": "ordinary-directed-path",
+      "conclusion": "The witnesses give the forward directed paths required by the paper and supply strong connectivity through the arc predicate.",
+      "definitions": "The path has one vertex per position through its terminal position, an injective vertex list, and an arc from each position to its successor.",
+      "dependencies": "The path structure uses the graph relation. The three rainbow predicates apply their colour conditions to separate instances of this structure.",
+      "hypotheses": "The start and finish equalities enforce the directed endpoints. Ordinary paths may be any length admitted by the graph.",
+      "nonvacuity": "For distinct endpoints a length-zero witness is impossible because its start and finish are the same vertex.",
+      "quantifiers": "Each colouring predicate quantifies over every ordered pair and chooses its own path and length inside that quantifier.",
+      "scope_and_credit": "The path and ordinary arc-colouring conventions appear on page two. The authors introduce geodesics separately when defining the strong parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A path of length zero has no arc indices, so it satisfies the injectivity requirement for a repeated endpoint.",
+      "clause": "arc-rainbow-bound",
+      "conclusion": "The existence of this colouring is equivalent to the ordinary arc rainbow connection number being at most the chosen bound.",
+      "definitions": "The function on step indices reads the colour of the directed arc at that step. Injectivity makes the arc colours pairwise distinct on the path.",
+      "dependencies": "The endpoint subtype determines the colouring domain. The arc colour function reads only the successive arcs of the chosen directed path.",
+      "hypotheses": "A colouring into the finite palette uses at most the common bound on colours and can omit palette labels.",
+      "nonvacuity": "Distinct endpoints require actual arcs along a path, so arc colourability here also yields strong connectivity.",
+      "quantifiers": "One global arc colouring is chosen for a given graph before any ordered pair is considered. The path can depend on the ordered pair.",
+      "scope_and_credit": "Page two defines the ordinary arc parameter. Theorem Nine part a exhibits a family with this parameter fixed at three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Paths of length zero or one have no internal vertices. The paper sets the vertex parameter to zero for nontrivial bioriented complete digraphs.",
+      "clause": "vertex-rainbow-bound",
+      "conclusion": "A sufficient positive palette realizes precisely the required upper bound on the ordinary vertex rainbow connection number.",
+      "definitions": "The internal colour function reads positions one through length minus one, so injectivity concerns precisely the internal vertices.",
+      "dependencies": "The ordered endpoints and ordinary directed paths come from the shared path structure. The vertex colour condition does not constrain arc colours.",
+      "hypotheses": "The common bound is positive, which allows a constant colouring in the paper’s zero-parameter complete case.",
+      "nonvacuity": "The colouring is defined over all vertices. A pair that takes several steps must actually have a path with the specified internal distinctness.",
+      "quantifiers": "One global vertex colouring is chosen for the whole graph. Each ordered pair then has a vertex-rainbow witness, with its own length and path.",
+      "scope_and_credit": "Page three defines the vertex parameter and Theorem Two on page four gives its zero case. Theorem Nine part b supplies the separate vertex-bound family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-arc path tests one colour and no internal vertex. A length-zero path has an empty set of tested positions.",
+      "clause": "total-rainbow-colouring",
+      "conclusion": "The predicate asserts that the specified number of colours suffices for ordinary total rainbow connection.",
+      "definitions": "The two maps have the same finite codomain. Injectivity on the disjoint union of arc steps and internal positions enforces distinctness across both kinds of object.",
+      "dependencies": "The two position-colour functions supply the values of the joint map. Injectivity on their sum excludes collisions between arc and vertex colours on that path.",
+      "hypotheses": "Only internal vertices enter the path test, while vertex colours are assigned throughout the graph. The path requirement has no shortestness hypothesis.",
+      "nonvacuity": "Strong connectivity and a finite graph give a sufficient total palette by assigning globally distinct colours to vertices and arcs.",
+      "quantifiers": "The arc and vertex maps are fixed before quantifying over ordered pairs. For each pair a single path witnesses the joint rainbow requirement.",
+      "scope_and_credit": "The joint definition is on printed page three of the original authors’ preprint. It is used for the ordinary parameter in the first sentence of Problem Ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any uniform bound can be increased to at least one. Graphs of order one have a total colouring with one colour and cannot witness all large cutoffs.",
+      "clause": "common-bound-and-family",
+      "conclusion": "An unbounded family supplies a witness for every cutoff. In the other direction, collecting the graph witnesses gives unbounded total minima and hence infinitely many distinct graphs.",
+      "definitions": "A bound on the maximum of the two component minima is equivalent to the two separate upper bounds with the same bound.",
+      "dependencies": "The equivalence uses the three ordinary colourability predicates and existence of a finite total palette on each strongly connected graph.",
+      "hypotheses": "The graph is finite, nonempty, and simple by its type and order condition. The arc colouring supplies directed reachability in every direction.",
+      "nonvacuity": "A finite family has a finite maximum of its total palette minima. The condition for every cutoff therefore forces a genuinely infinite family.",
+      "quantifiers": "A single positive bound is chosen before every cutoff. Each cutoff gets one graph, on which both component inequalities must hold simultaneously.",
+      "scope_and_credit": "This is the first sentence of Problem Ten on page eleven. The second sentence independently asks about strong arc, vertex, and total parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff may be zero. Positivity of the graph order gives an actual vertex, and a colouring of that vertex into the empty palette is impossible.",
+      "clause": "strict-total-cutoff",
+      "conclusion": "Negating sufficiency of the cutoff palette makes the total minimum strictly larger than the cutoff, in the direction asked by the paper.",
+      "definitions": "The total minimum is the least sufficient palette size. A colouring with fewer colours embeds into any larger palette.",
+      "dependencies": "The cutoff is tested against total colourability, including collisions between arc and internal vertex colours, with both components tested at the common bound.",
+      "hypotheses": "The earlier arc-colouring witness supplies strong connectivity, and the graph is finite, so at least one sufficient total palette exists.",
+      "nonvacuity": "An arbitrarily large cutoff cannot be witnessed by a fixed graph, because globally distinct colours always yield a finite sufficient palette for that graph.",
+      "quantifiers": "For each natural cutoff the same selected graph must satisfy both component colourability predicates and the negated total colourability predicate.",
+      "scope_and_credit": "The strict cutoff is an equivalent formulation of the first sentence on page eleven and uses the ordinary total definition on page three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0434d1b0a77f58729f08647c8c01214c4a2c480dd881f3fe5a5dd25ea6aeb907",
+  "repository": "lean4human/L4H-20261209-121806-D9C2-LeiLiuMagnantShiOrdinaryTotalRainbowGap",
+  "reviewer_operation": "site-review-1bxN2Kmc6iJqeNPI-rAGV4gWaGqeqOxyFPq0YnjWmUU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Problem Ten on printed page eleven is supported in full. The clauses cover the finite simple strongly connected graph domain, ordinary paths, both simultaneous component bounds, the joint total colouring definition, and the strict cutoff characterization of an unbounded infinite family. The vertex zero convention is compatible with using a positive common bound, and each finite strongly connected graph admits a sufficient total palette. The second sentence introduces a separate family for the strong parameters, and Theorem Nine gives separate component-bound constructions.",
+  "source_digest": "0066065363ac1406d89f01746e32ae2e8f5bd35bab1a8b5bc9e518dd5e74b163",
+  "target_id": "proposition"
+}

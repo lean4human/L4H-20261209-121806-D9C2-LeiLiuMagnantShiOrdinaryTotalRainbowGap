@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A digraph has no loops or repeated arcs. Both opposite arcs between two vertices are allowed.",
+      "id": "finite-simple-digraph",
+      "lean_fragment": "structure LeiLiuMagnantShiOrdinaryRainbow.Digraph (n : ℕ) where\n  arc : Fin n → Fin n → Prop\n  loopless : ∀ v, ¬ arc v v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paths are ordinary directed paths. The arc and vertex conditions may use different paths for the same ordered pair.",
+      "id": "ordinary-directed-path",
+      "lean_fragment": "structure LeiLiuMagnantShiOrdinaryRainbow.Path {n : ℕ}\n    (D : Digraph n) (u v : Fin n) (length : ℕ) where\n  vertex : Fin (length + 1) → Fin n\n  start : vertex 0 = u\n  finish : vertex (Fin.last length) = v\n  distinct : Function.Injective vertex\n  step : ∀ i : Fin length, D.arc (vertex i.castSucc) (vertex i.succ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\overrightarrow{\\mathrm{rc}}(D)$, colour the arcs and require pairwise distinct colours on the path's arcs.",
+      "id": "arc-rainbow-bound",
+      "lean_fragment": "def LeiLiuMagnantShiOrdinaryRainbow.Digraph.hasRainbowArcColouring {n : ℕ}\n    (D : Digraph n) (colours : ℕ) : Prop :=\n  ∃ colour : D.Arc → Fin colours,\n    ∀ u v : Fin n, ∃ (length : ℕ) (p : Path D u v length),\n      Function.Injective (p.arcColours colour)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\overrightarrow{\\mathrm{rvc}}(D)$, colour the vertices and require pairwise distinct colours on the path's internal vertices.",
+      "id": "vertex-rainbow-bound",
+      "lean_fragment": "def LeiLiuMagnantShiOrdinaryRainbow.Digraph.hasRainbowVertexColouring {n : ℕ}\n    (D : Digraph n) (colours : ℕ) : Prop :=\n  ∃ colour : Fin n → Fin colours,\n    ∀ u v : Fin n, ∃ (length : ℕ) (p : Path D u v length),\n      Function.Injective (p.internalColours colour)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\overrightarrow{\\mathrm{trc}}(D)$, colour the arcs and vertices from one palette and require pairwise distinct colours across the path's arcs and internal vertices together.",
+      "id": "total-rainbow-colouring",
+      "lean_fragment": "def LeiLiuMagnantShiOrdinaryRainbow.Digraph.hasTotalRainbowColouring {n : ℕ}\n    (D : Digraph n) (colours : ℕ) : Prop :=\n  ∃ (arcColour : D.Arc → Fin colours) (vertexColour : Fin n → Fin colours),\n    ∀ u v : Fin n, ∃ (length : ℕ) (p : Path D u v length),\n      Function.Injective (Sum.elim (p.arcColours arcColour) (p.internalColours vertexColour))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there an infinite family $\\mathcal D$ of finite simple strongly connected digraphs on which $\\overrightarrow{\\mathrm{trc}}(D)$ is unbounded and $\\max\\{\\overrightarrow{\\mathrm{rc}}(D),\\overrightarrow{\\mathrm{rvc}}(D)\\}$ is uniformly bounded?",
+      "id": "common-bound-and-family",
+      "lean_fragment": "∃ bound : ℕ, 0 < bound ∧ ∀ cutoff : ℕ,\n    ∃ (n : ℕ) (D : LeiLiuMagnantShiOrdinaryRainbow.Digraph n),\n      0 < n ∧ D.hasRainbowArcColouring bound ∧ D.hasRainbowVertexColouring bound ∧\n        ¬ D.hasTotalRainbowColouring cutoff",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, is there an integer $B\\ge 1$ such that for every integer $M\\ge 0$ there is such a digraph $D$ with $\\overrightarrow{\\mathrm{rc}}(D)\\le B$, $\\overrightarrow{\\mathrm{rvc}}(D)\\le B$ and $\\overrightarrow{\\mathrm{trc}}(D)>M$?",
+      "id": "strict-total-cutoff",
+      "lean_fragment": "0 < n ∧ D.hasRainbowArcColouring bound ∧ D.hasRainbowVertexColouring bound ∧\n        ¬ D.hasTotalRainbowColouring cutoff",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b30d02d37ee58758e3daed7dfec5e0abf12e8ea9",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the infinite-family question using one positive bound and a finite strongly connected witness for every cutoff. It gives separate path conditions for arc and vertex colourings and a joint distinctness condition for total colourings.",
+      "credit": "Hui Lei, Henry Liu, Colton Magnant and Yongtang Shi posed the first question of Problem Ten in the fixed preprint. Their Theorem Nine gives separate families with either the arc parameter or the vertex parameter fixed at three.",
+      "motivation": "The authors ask whether ordinary total rainbow connection can require arbitrarily many colours even when there is a common uniform bound for ordinary arc and vertex rainbow connection.",
+      "statement": "Is there an infinite family $\\mathcal D$ of finite simple strongly connected digraphs on which $\\overrightarrow{\\mathrm{trc}}(D)$ is unbounded and $\\max\\{\\overrightarrow{\\mathrm{rc}}(D),\\overrightarrow{\\mathrm{rvc}}(D)\\}$ is uniformly bounded?\n\nEquivalently, is there an integer $B\\ge 1$ such that for every integer $M\\ge 0$ there is such a digraph $D$ with $\\overrightarrow{\\mathrm{rc}}(D)\\le B$, $\\overrightarrow{\\mathrm{rvc}}(D)\\le B$ and $\\overrightarrow{\\mathrm{trc}}(D)>M$?",
+      "title": "Unbounded total rainbow connection with bounded arc and vertex parameters (Lei–Liu–Magnant–Shi, Problem 10, first question)"
+    },
+    "zh": {
+      "contribution": "形式化用一个固定的正整数上界和每个阈值对应的有限强连通有向图来表达无限族问题。弧着色和顶点着色分别选路，总着色要求路上的弧与内部顶点合在一起两两异色。",
+      "credit": "Hui Lei、Henry Liu、Colton Magnant 和 Yongtang Shi 在固定预印本的问题十第一问提出本题。他们的定理九分两部分给出弧彩虹连通数固定为三和顶点彩虹连通数固定为三的两个图族。",
+      "motivation": "原作者问，普通弧彩虹连通数和普通顶点彩虹连通数在同一有向图族上有共同的统一上界时，普通总彩虹连通数是否还能任意大。",
+      "statement": "是否存在由有限简单强连通有向图组成的无限族 $\\mathcal D$，使 $\\overrightarrow{\\mathrm{trc}}(D)$ 在 $\\mathcal D$ 上无界，而 $\\max\\{\\overrightarrow{\\mathrm{rc}}(D),\\overrightarrow{\\mathrm{rvc}}(D)\\}$ 在同一族上一致有界？\n\n等价地，是否存在整数 $B\\ge 1$，使得对每个整数 $M\\ge 0$，都有这样的有向图 $D$ 满足 $\\overrightarrow{\\mathrm{rc}}(D)\\le B$、$\\overrightarrow{\\mathrm{rvc}}(D)\\le B$ 和 $\\overrightarrow{\\mathrm{trc}}(D)>M$？",
+      "title": "弧与顶点彩虹连通数都有界时，总彩虹连通数能否无界（Lei–Liu–Magnant–Shi 问题 10 第一问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-121806-D9C2-LeiLiuMagnantShiOrdinaryTotalRainbowGap",
+  "review_scope": {
+    "boundary_cases": "A repeated endpoint has a length-zero path. A single arc has no internal vertex. A positive common bound includes the paper’s zero vertex-colour convention for bioriented complete graphs. A one-vertex graph has a total colouring with one colour and cannot affect unboundedness.",
+    "correspondence": {
+      "conclusion": "For every natural cutoff some graph satisfying both component bounds admits no ordinary total rainbow colouring into the cutoff palette. This encodes a total rainbow connection number strictly exceeding the cutoff.",
+      "correspondence": "Relabel each graph by a finite initial segment and use one palette of the chosen size for each component colouring. In a finite strongly connected graph a total rainbow colouring exists with distinct colours for all vertices and arcs. Witnesses above every cutoff must have infinitely many distinct total values taken collectively.",
+      "definitions": "The loopless relation represents a simple directed graph on a finite labelled vertex set. Directed paths list distinct vertices with consecutive forward arcs. The three colourability predicates use injectivity on arc positions, internal vertex positions, or their disjoint union respectively.",
+      "hypotheses": "The family consists of finite simple strongly connected digraphs. Arc rainbow colourability supplies a directed path for each ordered pair. Both component colourability predicates must hold in each graph with the same positive bound.",
+      "reviewer": "site-review-1bxN2Kmc6iJqeNPI-rAGV4gWaGqeqOxyFPq0YnjWmUU",
+      "scope": "The target is the first sentence of Problem Ten. Its paths are ordinary directed paths, so the separately posed second sentence about rainbow geodesics is outside this correspondence. Theorem Nine supplies context for the two separate component bounds.",
+      "source_statement": "The first sentence of Problem Ten on printed page eleven asks for an infinite family of digraphs with unbounded ordinary total rainbow connection number and a bounded maximum of the ordinary arc and vertex rainbow connection numbers."
+    },
+    "dependencies": "The mathematical correspondence uses the paper’s digraph and colouring conventions in the introduction and its finite palette bound in Proposition One. The frozen Lean statement imports Mathlib Data Fin Basic and defines its graph, path, and colouring predicates in the same file.",
+    "domains": "Positive finite graph orders, natural palette sizes, ordered pairs of finite vertices, arcs identified by ordered endpoints, and directed paths of natural length match the paper’s finite simple digraph setting.",
+    "nonvacuity": "The positive order excludes the empty graph. Arc colourability provides strong connectivity. A finite collection of strongly connected finite digraphs has a finite maximum of its total rainbow connection numbers, so it cannot witness every cutoff.",
+    "preparer": "site-publication-b30d02d37ee58758e3daed7dfec5e0abf12e8ea9",
+    "reviewer": "site-review-1bxN2Kmc6iJqeNPI-rAGV4gWaGqeqOxyFPq0YnjWmUU",
+    "source_sha256": "0066065363ac1406d89f01746e32ae2e8f5bd35bab1a8b5bc9e518dd5e74b163",
+    "target_digest": "45d10ad1f1432cca1b1e13d790ae6b3a28aa24317f8b3a9382a3795011d4b2c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hui Lei",
+      "Henry Liu",
+      "Colton Magnant",
+      "Yongtang Shi"
+    ],
+    "locator": "arXiv:1701.04283v2, §2, Problem 10, first question, printed p. 11 (PDF p. 11). 第 2 节 Problem 10 第一问，印刷第 11 页（PDF 第 11 页）。",
+    "path": "README.md",
+    "prior_credit": "The authors’ Theorem 9(a) gives an unbounded total rainbow connection number with the arc parameter fixed at 3. Theorem 9(b) gives a separate family with the vertex parameter fixed at 3. The first question of Problem 10 asks for both bounds on one family.",
+    "revision": "b30d02d37ee58758e3daed7dfec5e0abf12e8ea9",
+    "sha256": "0066065363ac1406d89f01746e32ae2e8f5bd35bab1a8b5bc9e518dd5e74b163"
+  },
+  "source_digest": "0066065363ac1406d89f01746e32ae2e8f5bd35bab1a8b5bc9e518dd5e74b163",
+  "sources": {
+    "README.md": {
+      "sha256": "0066065363ac1406d89f01746e32ae2e8f5bd35bab1a8b5bc9e518dd5e74b163"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.Basic\n\n/-- A finite simple digraph can contain both arcs between two distinct vertices. -/\nstructure LeiLiuMagnantShiOrdinaryRainbow.Digraph (n : ℕ) where\n  arc : Fin n → Fin n → Prop\n  loopless : ∀ v, ¬ arc v v\n\nabbrev LeiLiuMagnantShiOrdinaryRainbow.Digraph.Arc {n : ℕ} (D : Digraph n) :=\n  {uv : Fin n × Fin n // D.arc uv.1 uv.2}\n\n/-- A directed path visits distinct vertices in the order given by its arcs. -/\nstructure LeiLiuMagnantShiOrdinaryRainbow.Path {n : ℕ}\n    (D : Digraph n) (u v : Fin n) (length : ℕ) where\n  vertex : Fin (length + 1) → Fin n\n  start : vertex 0 = u\n  finish : vertex (Fin.last length) = v\n  distinct : Function.Injective vertex\n  step : ∀ i : Fin length, D.arc (vertex i.castSucc) (vertex i.succ)\n\n/-- The colour of the arc at each step of the path. -/\ndef LeiLiuMagnantShiOrdinaryRainbow.Path.arcColours {n length colours : ℕ}\n    {D : Digraph n} {u v : Fin n} (p : Path D u v length)\n    (colour : D.Arc → Fin colours) : Fin length → Fin colours :=\n  fun i => colour ⟨(p.vertex i.castSucc, p.vertex i.succ), p.step i⟩\n\n/-- The colours at positions 1 through length minus 1. -/\ndef LeiLiuMagnantShiOrdinaryRainbow.Path.internalColours {n length colours : ℕ}\n    {D : Digraph n} {u v : Fin n} (p : Path D u v length)\n    (colour : Fin n → Fin colours) : Fin (length - 1) → Fin colours :=\n  fun i => colour (p.vertex ⟨i.val + 1, by omega⟩)\n\ndef LeiLiuMagnantShiOrdinaryRainbow.Digraph.hasRainbowArcColouring {n : ℕ}\n    (D : Digraph n) (colours : ℕ) : Prop :=\n  ∃ colour : D.Arc → Fin colours,\n    ∀ u v : Fin n, ∃ (length : ℕ) (p : Path D u v length),\n      Function.Injective (p.arcColours colour)\n\ndef LeiLiuMagnantShiOrdinaryRainbow.Digraph.hasRainbowVertexColouring {n : ℕ}\n    (D : Digraph n) (colours : ℕ) : Prop :=\n  ∃ colour : Fin n → Fin colours,\n    ∀ u v : Fin n, ∃ (length : ℕ) (p : Path D u v length),\n      Function.Injective (p.internalColours colour)\n\ndef LeiLiuMagnantShiOrdinaryRainbow.Digraph.hasTotalRainbowColouring {n : ℕ}\n    (D : Digraph n) (colours : ℕ) : Prop :=\n  ∃ (arcColour : D.Arc → Fin colours) (vertexColour : Fin n → Fin colours),\n    ∀ u v : Fin n, ∃ (length : ℕ) (p : Path D u v length),\n      Function.Injective (Sum.elim (p.arcColours arcColour) (p.internalColours vertexColour))\n\n/-- Problem 10, first question, arXiv:1701.04283v2, printed page 11. -/\ndef wishpool_target_prop : Prop :=\n  ∃ bound : ℕ, 0 < bound ∧ ∀ cutoff : ℕ,\n    ∃ (n : ℕ) (D : LeiLiuMagnantShiOrdinaryRainbow.Digraph n),\n      0 < n ∧ D.hasRainbowArcColouring bound ∧ D.hasRainbowVertexColouring bound ∧\n        ¬ D.hasTotalRainbowColouring cutoff\n",
+    "state": "preparing",
+    "target_digest": "45d10ad1f1432cca1b1e13d790ae6b3a28aa24317f8b3a9382a3795011d4b2c2"
+  },
+  "target_id": "proposition"
+}
